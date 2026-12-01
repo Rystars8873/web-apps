@@ -65,15 +65,8 @@ jobs:
                 ./sprites.sh
                 npm install
                 
-
-          - name: Apps files
-            id: apps-files
-            if: steps.changes.outputs.help_modified == 'true' || github.event.inputs.force_upload == 'true'
-            run: tar -cvf apps.tar ./web-apps/deploy/web-apps/apps
-
           - name: Upload artifact
-            if: steps.apps-files.outcome == 'success'
             uses: actions/upload-artifact@v7.0.2
             with:
               name: apps-artifact
-              path: apps.tar
+              path: ./*
