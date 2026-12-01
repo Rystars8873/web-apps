@@ -70,7 +70,7 @@ jobs:
                 npm install
                 npm install -g grunt-cli
                 grunt
-                python3 ./build/embed/make.py
+                python3 ./embed/make.py
                 
           - name: Upload artifact
             uses: actions/upload-artifact@v7.0.2
