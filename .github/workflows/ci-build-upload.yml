@@ -64,6 +64,8 @@ jobs:
                 cd web-apps/build
                 ./sprites.sh
                 npm install
+                npm install -g grunt-cli
+                grunt
                 
           - name: Upload artifact
             uses: actions/upload-artifact@v7.0.2
