@@ -61,6 +61,7 @@ jobs:
               
           - name: Build
             run: |
+                node --trace-deprecation ...
                 cd web-apps/build
                 ./sprites.sh
                 npm install
