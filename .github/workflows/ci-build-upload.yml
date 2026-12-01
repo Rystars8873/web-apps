@@ -64,7 +64,7 @@ jobs:
                 cd web-apps/build
                 ./sprites.sh
                 npm install
-                grunt
+                
 
           - name: Apps files
             id: apps-files
