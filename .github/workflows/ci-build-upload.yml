@@ -25,6 +25,11 @@ jobs:
                 repository: onlyoffice/web-apps
                 ref: ${{github.ref}}
                 path: 'web-apps'
+                
+          - name: Use Node.js 16
+            uses: actions/setup-node@v7.1.0
+            with:
+                node-version: 24
 
           - name: Path filter for help
             if: (startsWith(github.ref, 'refs/heads/release/') ||
@@ -48,19 +53,12 @@ jobs:
               fi
 
           - name: Checkout SDKJS
-            uses: actions/checkout@v3
+            uses: actions/checkout@v7.0.1
             with:
                 repository: onlyoffice/sdkjs
-                token: ${{ secrets.READ_PAT }}
-                ref: ${{env.REF}}
                 path: 'sdkjs'
                 fetch-depth: '1'
               
-          - name: Use Node.js 16
-            uses: actions/setup-node@v3
-            with:
-                node-version: 16   
-
           - name: Build
             run: |
                 cd web-apps/build
